@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: inventario-venta-backend
+    env: node
+    plan: free
+    buildCommand: cd backend && pnpm install && pnpm run build
+    startCommand: cd backend && pnpm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventario-venta-db
+          property: connection_string
+      - key: JWT_SECRET
+        scope: run_and_build
+        value: ${JWT_SECRET}
+      - key: FRONTEND_URL
+        value: ${FRONTEND_URL}
+
+databases:
+  - name: inventario-venta-db
+    ipAllowList:
+      - source: 0.0.0.0/0
+        description: allow all
